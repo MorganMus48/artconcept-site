@@ -40,6 +40,7 @@
         <a class="nav-link" href="#apropos">À propos</a>
         <a class="nav-link" href="#services">Services</a>
         <a class="nav-link" href="#histoires">Histoires</a>
+        <a class="nav-link" href="#reservation">Réservation</a>
         <a class="nav-link" href="#contact">Contact</a>
       </div>
       <a href="https://wa.me/243812157075" class="btn-primary" style="padding:12px 24px; font-size:12px;">Demander un devis</a>
@@ -189,6 +190,75 @@
     </div>
   </div>
 
+  <!-- RESERVATION -->
+  <div id="reservation" style="width:100%; background:#FAF7F2; padding:96px 0;">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;">
+        <div style="font-size:13px; letter-spacing:0.25em; text-transform:uppercase; color:#8A4A2A; margin-bottom:14px;">Réservation</div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:500; margin:0 0 18px 0;">Réservez votre date</h2>
+        <p style="font-size:15px; line-height:1.8; color:#4A4337; max-width:620px; margin:0 auto;">Les dates sont confirmées par ordre d'arrivée. Pour bloquer la vôtre, un acompte de réservation de <strong>50&nbsp;$</strong> est demandé — le solde étant réglé avant ou le jour de la prestation.</p>
+      </div>
+
+      <div class="grid-2" style="display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start;">
+
+        <!-- Payment instructions -->
+        <div style="background:#FFFFFF; border:1px solid #E7DFD3; padding:36px 32px;">
+          <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:500; margin:0 0 20px 0;">Comment payer l'acompte</h3>
+          <ol style="margin:0; padding-left:20px; font-size:14px; line-height:2; color:#4A4337;">
+            <li>Envoyez <strong>50&nbsp;$</strong> via <strong>Mobile Money</strong> (Airtel Money / Orange Money / M-Pesa) au numéro&nbsp;:<br><span style="font-size:16px; color:#8A4A2A; font-weight:500;">+243 812 157 075</span></li>
+            <li>Gardez la <strong>confirmation / capture d'écran</strong> de la transaction.</li>
+            <li>Remplissez le formulaire ci-contre, puis envoyez-le avec la preuve de paiement via WhatsApp.</li>
+            <li>Votre date est officiellement bloquée dès réception et vérification de l'acompte.</li>
+          </ol>
+          <p style="font-size:13px; color:#8A7A63; margin:22px 0 0 0;">L'acompte reste non remboursable en cas d'annulation, mais reportable une fois en cas de changement de date signalé à l'avance.</p>
+        </div>
+
+        <!-- Booking form -->
+        <div style="background:#2B2622; padding:36px 32px;">
+          <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:500; margin:0 0 20px 0; color:#FAF7F2;">Formulaire de réservation</h3>
+          <form id="reservation-form" onsubmit="return envoyerReservation(event)">
+            <div style="margin-bottom:16px;">
+              <label style="display:block; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#C9A227; margin-bottom:6px;">Nom complet</label>
+              <input required id="res-nom" type="text" style="width:100%; padding:12px 14px; border:1px solid #4A4337; background:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px;">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:block; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#C9A227; margin-bottom:6px;">Date du mariage / de la séance</label>
+              <input required id="res-date" type="date" style="width:100%; padding:12px 14px; border:1px solid #4A4337; background:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px;">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:block; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#C9A227; margin-bottom:6px;">Téléphone / WhatsApp</label>
+              <input required id="res-tel" type="tel" placeholder="+243..." style="width:100%; padding:12px 14px; border:1px solid #4A4337; background:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px;">
+            </div>
+            <div style="margin-bottom:24px;">
+              <label style="display:block; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#C9A227; margin-bottom:6px;">Prestation souhaitée</label>
+              <input id="res-prestation" type="text" placeholder="Ex: journée complète, cérémonie seule..." style="width:100%; padding:12px 14px; border:1px solid #4A4337; background:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px;">
+            </div>
+            <button type="submit" class="btn-outline" style="width:100%; background:#8A4A2A; border-color:#8A4A2A; cursor:pointer;">Envoyer ma réservation sur WhatsApp</button>
+            <p style="font-size:12px; color:#8A7A63; margin:14px 0 0 0;">Vous serez redirigé vers WhatsApp avec les infos pré-remplies. N'oubliez pas d'y joindre la capture de votre paiement Mobile Money.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+    function envoyerReservation(e){
+      e.preventDefault();
+      var nom = document.getElementById('res-nom').value.trim();
+      var date = document.getElementById('res-date').value;
+      var tel = document.getElementById('res-tel').value.trim();
+      var prestation = document.getElementById('res-prestation').value.trim();
+      var msg = "Bonjour Art Concept Photographie, je souhaite réserver une date.\n\n" +
+                "Nom: " + nom + "\n" +
+                "Date souhaitée: " + date + "\n" +
+                "Téléphone: " + tel + "\n" +
+                "Prestation: " + (prestation || "à discuter") + "\n\n" +
+                "J'ai envoyé l'acompte de réservation de 50$ par Mobile Money et je joins la preuve de paiement.";
+      window.open("https://wa.me/243812157075?text=" + encodeURIComponent(msg), "_blank");
+      return false;
+    }
+  </script>
+
   <!-- CONTACT / FOOTER -->
   <div id="contact" style="width:100%; background:#2B2622; color:#EDE4D6; padding:72px 0 36px 0;">
     <div class="container" style="display:flex; justify-content:space-between; gap:48px; flex-wrap:wrap; padding-bottom:48px; border-bottom:1px solid #4A4337;">
@@ -205,6 +275,7 @@
           <a href="https://www.tiktok.com/@artconept" style="color:#EDE4D6;">TikTok — @artconept</a>
           <a href="https://www.facebook.com/artconept" style="color:#EDE4D6;">Facebook — artconept</a>
           <a href="https://www.linkedin.com/in/artconept" style="color:#EDE4D6;">LinkedIn — artconept</a>
+          <a href="#reservation" style="color:#EDE4D6;">Réserver une date</a>
           <a href="#contact" style="color:#EDE4D6;">Demander un devis</a>
         </div>
       </div>

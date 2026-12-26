@@ -385,12 +385,29 @@
     </div>
   </div>
   <script>
+    function enregistrerCommande(cmd){
+      try{
+        var liste = JSON.parse(localStorage.getItem('artconcept_commandes') || '[]');
+        liste.unshift(cmd);
+        localStorage.setItem('artconcept_commandes', JSON.stringify(liste));
+      }catch(err){ /* stockage indisponible, on continue quand même */ }
+    }
     function envoyerReservation(e){
       e.preventDefault();
       var nom = document.getElementById('res-nom').value.trim();
       var date = document.getElementById('res-date').value;
       var tel = document.getElementById('res-tel').value.trim();
       var prestation = document.getElementById('res-prestation').value.trim();
+      enregistrerCommande({
+        id: Date.now(),
+        nom: nom,
+        date: date,
+        telephone: tel,
+        prestation: prestation || "à discuter",
+        acompte: 50,
+        statut: "en attente",
+        creeLe: new Date().toISOString()
+      });
       var msg = "Bonjour Art Concept Photographie, je souhaite réserver une date.\n\n" +
                 "Nom: " + nom + "\n" +
                 "Date souhaitée: " + date + "\n" +

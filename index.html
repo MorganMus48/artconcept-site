@@ -5,7 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art Concept Photographie — Studio de photographie de mariage à Lubumbashi</title>
 <meta name="description" content="Art Concept Photographie — studio de photographie de mariage basé à Lubumbashi, RDC. Portraits, cérémonies, réceptions. Devis sur WhatsApp.">
+<link rel="canonical" href="https://artconceptphotographie.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Art Concept Photographie — Studio de photographie de mariage à Lubumbashi">
+<meta property="og:description" content="Studio de photographie de mariage basé à Lubumbashi, RDC. Portraits, cérémonies, réceptions. Devis sur WhatsApp.">
+<meta property="og:url" content="https://artconceptphotographie.com/">
+<meta property="og:image" content="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Art Concept Photographie — Studio de photographie de mariage à Lubumbashi">
+<meta name="twitter:description" content="Studio de photographie de mariage basé à Lubumbashi, RDC. Portraits, cérémonies, réceptions.">
+<meta name="twitter:image" content="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Photographer",
+  "name": "Art Concept Photographie",
+  "image": "https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg",
+  "url": "https://artconceptphotographie.com/",
+  "telephone": "+243812157075",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lubumbashi",
+    "addressCountry": "CD"
+  },
+  "areaServed": "Lubumbashi, RDC",
+  "description": "Studio de photographie de mariage basé à Lubumbashi, RDC. Portraits, cérémonies, réceptions."
+}
+</script>
 <style>
   body{margin:0; box-sizing:border-box; background:#FAF7F2; font-family:'Jost',sans-serif; color:#2B2622;}
   *{box-sizing:border-box;}
@@ -24,6 +53,31 @@
     .grid-2{grid-template-columns:1fr !important;}
     .hero-title{font-size:40px !important;}
     .container{padding:0 24px !important;}
+  }
+  .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; z-index:0;}
+  .hero-slide.is-active{opacity:1; z-index:1;}
+  .hero-slide img{width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;}
+  .gallery-thumb{position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer; background:#2B2622;}
+  .gallery-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .gallery-thumb:hover img{transform:scale(1.06);}
+  .gallery-thumb::after{content:"+"; position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:50%; background:rgba(43,38,34,0.55); color:#FAF7F2; font-size:18px; line-height:28px; text-align:center; opacity:0; transition:opacity .25s ease;}
+  .gallery-thumb:hover::after{opacity:1;}
+  #lightbox{position:fixed; inset:0; background:rgba(20,16,12,0.92); display:none; align-items:center; justify-content:center; z-index:1000; padding:24px;}
+  #lightbox.is-open{display:flex;}
+  #lightbox img{max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+  #lightbox .lb-caption{position:absolute; left:0; right:0; bottom:28px; text-align:center; color:#F2E9DA; font-size:14px; letter-spacing:0.04em;}
+  #lightbox .lb-close, #lightbox .lb-prev, #lightbox .lb-next{position:absolute; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.3); color:#FAF7F2; cursor:pointer; font-size:20px; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .2s ease;}
+  #lightbox .lb-close:hover, #lightbox .lb-prev:hover, #lightbox .lb-next:hover{background:rgba(255,255,255,0.22);}
+  #lightbox .lb-close{top:24px; right:24px;}
+  #lightbox .lb-prev{left:16px; top:50%; transform:translateY(-50%);}
+  #lightbox .lb-next{right:16px; top:50%; transform:translateY(-50%);}
+  @media (max-width: 860px){
+    #lightbox .lb-prev{left:6px;} #lightbox .lb-next{right:6px;}
+    #lightbox .lb-close{top:12px; right:12px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-slide{transition:none;}
+    .gallery-thumb img{transition:none;}
   }
 </style>
 </head>
@@ -48,10 +102,13 @@
   </div>
 
   <!-- HERO -->
-  <div style="position:relative; width:100%; min-height:680px; display:flex; align-items:flex-end;">
-    <div style="position:absolute; inset:0; z-index:0;">
-      <img src="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg" alt="Les mariés" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(43,38,34,0.1) 0%, rgba(43,38,34,0.8) 100%);"></div>
+  <div style="position:relative; width:100%; min-height:680px; display:flex; align-items:flex-end; overflow:hidden;">
+    <div id="hero-slideshow" style="position:absolute; inset:0; z-index:0;">
+      <div class="hero-slide is-active"><img src="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg" alt="Les mariés"></div>
+      <div class="hero-slide"><img src="https://static.wixstatic.com/media/1ed244_6211626192f64adabf8b4685a0bc9ae6~mv2.jpg" alt="Cérémonie officielle"></div>
+      <div class="hero-slide"><img src="https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg" alt="Signature du registre"></div>
+      <div class="hero-slide"><img src="https://static.wixstatic.com/media/1ed244_ca17e767f6ff44d58aa0baf7279da6e8~mv2.jpg" alt="Ambiance de fête"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(43,38,34,0.1) 0%, rgba(43,38,34,0.8) 100%); z-index:2;"></div>
     </div>
     <div class="container" style="position:relative; z-index:1; padding-bottom:72px; padding-top:160px;">
       <div style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:0.25em; text-transform:uppercase; color:#F2E9DA; margin-bottom:20px;">Studio de photographie de mariage — Lubumbashi, RDC</div>
@@ -113,39 +170,125 @@
         <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:500; margin:0; color:#FAF7F2;">Portraits récents</h2>
       </div>
       <div class="grid-3" style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px;">
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_dc2b37feafcd45cdbf221625cf5b2093~mv2.jpg" alt="Les mariés, tout juste unis" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Les mariés, tout juste unis</div>
+        <div class="gallery-thumb" onclick="openLightbox(0)">
+          <img src="https://static.wixstatic.com/media/1ed244_dc2b37feafcd45cdbf221625cf5b2093~mv2.jpg" alt="Les mariés, tout juste unis" style="object-position:center 20%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Les mariés, tout juste unis</div>
         </div>
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg" alt="Signature du registre" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Signature du registre</div>
+        <div class="gallery-thumb" onclick="openLightbox(1)">
+          <img src="https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg" alt="Signature du registre" style="object-position:center 20%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Signature du registre</div>
         </div>
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_6211626192f64adabf8b4685a0bc9ae6~mv2.jpg" alt="Cérémonie officielle" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Cérémonie officielle</div>
+        <div class="gallery-thumb" onclick="openLightbox(2)">
+          <img src="https://static.wixstatic.com/media/1ed244_6211626192f64adabf8b4685a0bc9ae6~mv2.jpg" alt="Cérémonie officielle" style="object-position:center 20%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Cérémonie officielle</div>
         </div>
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_a072d6df95b24366810b58b4e05f8127~mv2.jpg" alt="Les mariés, robe brodée" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Les mariés, robe brodée</div>
+        <div class="gallery-thumb" onclick="openLightbox(3)">
+          <img src="https://static.wixstatic.com/media/1ed244_a072d6df95b24366810b58b4e05f8127~mv2.jpg" alt="Les mariés, robe brodée" style="object-position:center 20%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Les mariés, robe brodée</div>
         </div>
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_07eca1ccfda340eaa500e0562980a279~mv2.jpg" alt="Découpe du gâteau" style="width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Découpe du gâteau</div>
+        <div class="gallery-thumb" onclick="openLightbox(4)">
+          <img src="https://static.wixstatic.com/media/1ed244_07eca1ccfda340eaa500e0562980a279~mv2.jpg" alt="Découpe du gâteau" style="object-position:center 25%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Découpe du gâteau</div>
         </div>
-        <div style="position:relative; aspect-ratio:3/4; overflow:hidden;">
-          <img src="https://static.wixstatic.com/media/1ed244_ca17e767f6ff44d58aa0baf7279da6e8~mv2.jpg" alt="Ambiance de fête" style="width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block;">
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%);"></div>
-          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px;">Ambiance de fête</div>
+        <div class="gallery-thumb" onclick="openLightbox(5)">
+          <img src="https://static.wixstatic.com/media/1ed244_ca17e767f6ff44d58aa0baf7279da6e8~mv2.jpg" alt="Ambiance de fête" style="object-position:center 20%;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events:none;"></div>
+          <div style="position:absolute; left:0; right:0; bottom:0; padding:16px; color:#F2E9DA; font-size:13px; pointer-events:none;">Ambiance de fête</div>
         </div>
+      </div>
+      <p style="text-align:center; color:#B8AC98; font-size:13px; margin-top:28px;">Cliquez sur une photo pour l'agrandir et parcourir toute la galerie.</p>
+    </div>
+  </div>
+
+  <!-- GALERIES (full gallery + lightbox) -->
+  <div id="galeries" style="width:100%; background:#FAF7F2; padding:96px 0;">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;">
+        <div style="font-size:13px; letter-spacing:0.25em; text-transform:uppercase; color:#8A4A2A; margin-bottom:14px;">Galeries</div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:500; margin:0 0 14px 0;">Toutes nos photos</h2>
+        <p style="font-size:14px; color:#5E5240; max-width:560px; margin:0 auto;">Un aperçu plus complet de nos mariages — cliquez sur une image pour l'ouvrir en grand et naviguer entre les photos.</p>
+      </div>
+      <div class="grid-3" style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px;">
+        <div class="gallery-thumb" onclick="openLightbox(8)"><img src="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg" alt="Les mariés" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(0)"><img src="https://static.wixstatic.com/media/1ed244_dc2b37feafcd45cdbf221625cf5b2093~mv2.jpg" alt="Les mariés, tout juste unis" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(1)"><img src="https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg" alt="Signature du registre" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(2)"><img src="https://static.wixstatic.com/media/1ed244_6211626192f64adabf8b4685a0bc9ae6~mv2.jpg" alt="Cérémonie officielle" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(3)"><img src="https://static.wixstatic.com/media/1ed244_a072d6df95b24366810b58b4e05f8127~mv2.jpg" alt="Les mariés, robe brodée" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(4)"><img src="https://static.wixstatic.com/media/1ed244_07eca1ccfda340eaa500e0562980a279~mv2.jpg" alt="Découpe du gâteau" style="object-position:center 25%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(5)"><img src="https://static.wixstatic.com/media/1ed244_ca17e767f6ff44d58aa0baf7279da6e8~mv2.jpg" alt="Ambiance de fête" style="object-position:center 20%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(6)"><img src="https://static.wixstatic.com/media/1ed244_cf78f66e6fe84f9ca72aebb4e87867b8~mv2.jpg" alt="Un discours plein d'émotion" style="object-position:center 30%;"></div>
+        <div class="gallery-thumb" onclick="openLightbox(7)"><img src="https://static.wixstatic.com/media/1ed244_34d35c7bbf7948fc9a6e4daea04f1d4d~mv2.jpg" alt="Place à la fête !" style="object-position:center 25%;"></div>
       </div>
     </div>
   </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Fermer">&times;</button>
+    <button class="lb-prev" onclick="changeLightbox(-1)" aria-label="Précédent">&#8249;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lb-caption" id="lightbox-caption"></div>
+    <button class="lb-next" onclick="changeLightbox(1)" aria-label="Suivant">&#8250;</button>
+  </div>
+  <script>
+    var galleryImages = [
+      {src:"https://static.wixstatic.com/media/1ed244_dc2b37feafcd45cdbf221625cf5b2093~mv2.jpg", alt:"Les mariés, tout juste unis"},
+      {src:"https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg", alt:"Signature du registre"},
+      {src:"https://static.wixstatic.com/media/1ed244_6211626192f64adabf8b4685a0bc9ae6~mv2.jpg", alt:"Cérémonie officielle"},
+      {src:"https://static.wixstatic.com/media/1ed244_a072d6df95b24366810b58b4e05f8127~mv2.jpg", alt:"Les mariés, robe brodée"},
+      {src:"https://static.wixstatic.com/media/1ed244_07eca1ccfda340eaa500e0562980a279~mv2.jpg", alt:"Découpe du gâteau"},
+      {src:"https://static.wixstatic.com/media/1ed244_ca17e767f6ff44d58aa0baf7279da6e8~mv2.jpg", alt:"Ambiance de fête"},
+      {src:"https://static.wixstatic.com/media/1ed244_cf78f66e6fe84f9ca72aebb4e87867b8~mv2.jpg", alt:"Un discours plein d'émotion"},
+      {src:"https://static.wixstatic.com/media/1ed244_34d35c7bbf7948fc9a6e4daea04f1d4d~mv2.jpg", alt:"Place à la fête !"},
+      {src:"https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg", alt:"Les mariés"}
+    ];
+    var lightboxIndex = 0;
+    function openLightbox(i){
+      lightboxIndex = i;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(){
+      document.getElementById('lightbox').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    function changeLightbox(dir){
+      lightboxIndex = (lightboxIndex + dir + galleryImages.length) % galleryImages.length;
+      updateLightbox();
+    }
+    function updateLightbox(){
+      var img = galleryImages[lightboxIndex];
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox-caption').textContent = img.alt;
+    }
+    document.getElementById('lightbox').addEventListener('click', function(e){
+      if(e.target.id === 'lightbox'){ closeLightbox(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(!document.getElementById('lightbox').classList.contains('is-open')) return;
+      if(e.key === 'Escape') closeLightbox();
+      if(e.key === 'ArrowLeft') changeLightbox(-1);
+      if(e.key === 'ArrowRight') changeLightbox(1);
+    });
+    // Hero slideshow
+    (function(){
+      var slides = document.querySelectorAll('#hero-slideshow .hero-slide');
+      if(slides.length < 2) return;
+      var current = 0;
+      setInterval(function(){
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+      }, 4500);
+    })();
+  </script>
 
   <!-- PRESENCE -->
   <div class="container" style="padding:88px 48px; text-align:center;">

@@ -207,7 +207,7 @@
   /* mobile order cards (shown <700px instead of table) */
   #orders-cards{display:none;}
   .order-card{padding:18px; border-bottom:1px solid #F0EAE0; cursor:pointer; transition:background .15s ease; animation:fadeIn .3s ease both;}
-  .order-card:last-child{border-bottom:none;}
+  .order-card:last-child{margin-bottom:0;}
   .order-card:active{background:#FBF6EC;}
   .order-card.is-annule{opacity:0.55;}
   .oc-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
@@ -312,6 +312,7 @@
         <div class="brand-tag">Espace administration</div>
       </div>
       <div class="topbar-actions">
+        <a class="btn btn-outline-light btn-sm" href="admin-contenu.html">Contenu du site</a>
         <button class="btn btn-outline-light btn-sm" onclick="ouvrirAjout()">+ Commande</button>
         <button class="btn btn-ghost-light btn-sm" onclick="deconnexion()">Déconnexion</button>
       </div>

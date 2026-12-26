@@ -87,11 +87,10 @@
   .gallery-thumb:hover::after{opacity:1;}
 
   /* Galerie en vue "Pinterest" : colonnes en cascade, hauteurs naturelles (pas de recadrage) */
-  .gallery-masonry{column-count:3; column-gap:20px;}
-  .gallery-masonry .gallery-thumb{aspect-ratio:auto; display:block; width:100%; margin:0 0 20px; break-inside:avoid; -webkit-column-break-inside:avoid; page-break-inside:avoid;}
+  .gallery-masonry{display:flex; gap:20px; align-items:flex-start;}
+  .gallery-masonry-col{display:flex; flex-direction:column; gap:20px; flex:1; min-width:0;}
+  .gallery-masonry .gallery-thumb{aspect-ratio:auto; display:block; width:100%; margin:0;}
   .gallery-masonry .gallery-thumb img{height:auto; object-fit:unset;}
-  @media (max-width:860px){ .gallery-masonry{column-count:2;} }
-  @media (max-width:480px){ .gallery-masonry{column-count:1;} }
   #lightbox{position:fixed; inset:0; background:rgba(20,16,12,0.92); display:none; align-items:center; justify-content:center; z-index:1000; padding:24px;}
   #lightbox.is-open{display:flex;}
   #lightbox img{max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.5);}
@@ -299,7 +298,7 @@
         <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:500; margin:0 0 14px 0;">Toutes nos photos</h2>
         <p style="font-size:14px; color:#5E5240; max-width:560px; margin:0 auto;">Un aperçu plus complet de nos mariages — cliquez sur une image pour l'ouvrir en grand et naviguer entre les photos.</p>
       </div>
-      <div class="gallery-masonry reveal-stagger">
+      <div class="gallery-masonry reveal-stagger" id="gallery-masonry">
         <div class="gallery-thumb" onclick="openLightbox(8)"><img src="https://static.wixstatic.com/media/1ed244_d46e7597160042ab9547a7596e02b83d~mv2.jpg" alt="Les mariés"></div>
         <div class="gallery-thumb" onclick="openLightbox(0)"><img src="https://static.wixstatic.com/media/1ed244_dc2b37feafcd45cdbf221625cf5b2093~mv2.jpg" alt="Les mariés, tout juste unis"></div>
         <div class="gallery-thumb" onclick="openLightbox(1)"><img src="https://static.wixstatic.com/media/1ed244_feb30dc9825d47db8926cb47103c4fc2~mv2.jpg" alt="Signature du registre"></div>
@@ -312,6 +311,41 @@
       </div>
     </div>
   </div>
+  <script>
+    // Répartition de la galerie "Pinterest" en colonnes réelles (flexbox),
+    // plus fiable que CSS columns (évite les trous blancs liés au rééquilibrage tardif).
+    (function(){
+      var container = document.getElementById('gallery-masonry');
+      if(!container) return;
+      var items = Array.prototype.slice.call(container.children);
+      function getColCount(){
+        var w = window.innerWidth;
+        if(w <= 480) return 1;
+        if(w <= 860) return 2;
+        return 3;
+      }
+      function layout(){
+        var cols = getColCount();
+        var colEls = [];
+        for(var c = 0; c < cols; c++){
+          var colEl = document.createElement('div');
+          colEl.className = 'gallery-masonry-col';
+          colEls.push(colEl);
+        }
+        items.forEach(function(item, idx){
+          colEls[idx % cols].appendChild(item);
+        });
+        container.innerHTML = '';
+        colEls.forEach(function(colEl){ container.appendChild(colEl); });
+      }
+      layout();
+      var resizeTimer;
+      window.addEventListener('resize', function(){
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(layout, 200);
+      });
+    })();
+  </script>
 
   <!-- LIGHTBOX -->
   <div id="lightbox">

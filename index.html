@@ -47,12 +47,35 @@
   .btn-primary:hover{background:#8A4A2A; border-color:#8A4A2A; color:#FAF7F2;}
   .btn-outline{background:transparent; color:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px; letter-spacing:0.08em; text-transform:uppercase; padding:16px 32px; display:inline-block; border:1px solid #FAF7F2; transition:all .2s;}
   .btn-outline:hover{background:#FAF7F2; color:#2B2622;}
+  .nav-toggle{
+    display:none; width:44px; height:44px; border:none; background:transparent; cursor:pointer;
+    align-items:center; justify-content:center; flex-direction:column; gap:5px; padding:0; flex:none;
+  }
+  .nav-toggle span{display:block; width:24px; height:2px; background:#2B2622; transition:transform .25s ease, opacity .25s ease;}
+  .nav-toggle.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.is-open span:nth-child(2){opacity:0;}
+  .nav-toggle.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .nav-overlay{display:none; position:fixed; inset:0; background:rgba(20,16,12,0.5); z-index:150;}
+  .nav-overlay.is-open{display:block;}
   @media (max-width: 860px){
-    .nav-links{display:none !important;}
+    .nav-toggle{display:flex;}
+    .nav-links{
+      display:flex !important; position:fixed; top:0; right:0; height:100%; width:min(80vw,320px);
+      background:#2B2622; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      padding:110px 36px 40px; gap:26px; transform:translateX(100%); transition:transform .3s ease; z-index:200;
+      box-shadow:-10px 0 40px rgba(0,0,0,0.25);
+    }
+    .nav-links.is-open{transform:translateX(0);}
+    .nav-links .nav-link{color:#FAF7F2; font-size:17px;}
+    .nav-links .nav-link:hover{color:#C9A227;}
     .grid-3{grid-template-columns:1fr !important;}
     .grid-2{grid-template-columns:1fr !important;}
     .hero-title{font-size:40px !important;}
     .container{padding:0 24px !important;}
+  }
+  @media (max-width: 480px){
+    .hero-title{font-size:32px !important;}
+    .btn-primary, .btn-outline{padding:13px 20px !important; font-size:12px !important;}
   }
   .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; z-index:0;}
   .hero-slide.is-active{opacity:1; z-index:1;}
@@ -88,7 +111,7 @@
   <div style="width:100%; border-bottom:1px solid #E7DFD3;">
     <div class="container" style="display:flex; align-items:center; justify-content:space-between; height:92px; flex-wrap:wrap; gap:16px;">
       <div style="font-family:'Playfair Display',serif; font-size:22px; font-weight:600; letter-spacing:0.04em;">ART CONCEPT <span style="font-weight:400; font-style:italic; color:#8A4A2A;">Photographie</span></div>
-      <div class="nav-links" style="display:flex; gap:36px; align-items:center;">
+      <div class="nav-links" id="nav-links" style="display:flex; gap:36px; align-items:center;">
         <a class="nav-link" href="#accueil">Accueil</a>
         <a class="nav-link" href="#galeries">Galeries</a>
         <a class="nav-link" href="#apropos">À propos</a>
@@ -98,8 +121,37 @@
         <a class="nav-link" href="#contact">Contact</a>
       </div>
       <a href="https://wa.me/243812157075" class="btn-primary" style="padding:12px 24px; font-size:12px;">Demander un devis</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <script>
+    (function(){
+      var toggle = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      var overlay = document.getElementById('nav-overlay');
+      if(!toggle || !links || !overlay) return;
+      function closeMenu(){
+        toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false');
+        links.classList.remove('is-open'); overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+      function openMenu(){
+        toggle.classList.add('is-open'); toggle.setAttribute('aria-expanded','true');
+        links.classList.add('is-open'); overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      toggle.addEventListener('click', function(){
+        if(links.classList.contains('is-open')) closeMenu(); else openMenu();
+      });
+      overlay.addEventListener('click', closeMenu);
+      Array.prototype.forEach.call(links.querySelectorAll('.nav-link'), function(a){
+        a.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+      window.addEventListener('resize', function(){ if(window.innerWidth > 860) closeMenu(); });
+    })();
+  </script>
 
   <!-- HERO -->
   <div id="accueil" style="position:relative; width:100%; min-height:680px; display:flex; align-items:flex-end; overflow:hidden;">

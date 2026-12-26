@@ -20,6 +20,10 @@
   .btn-outline:hover{background:#2B2622; color:#FAF7F2;}
   .btn-danger{background:#7A2A2A; border-color:#7A2A2A;}
   .btn-danger:hover{background:#5E1F1F; border-color:#5E1F1F;}
+  .btn-whatsapp{background:#25D366; border-color:#25D366; color:#0B3D0B;}
+  .btn-whatsapp:hover{background:#1EBE5A; border-color:#1EBE5A;}
+  .wa-quick{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:#25D366; color:#FFFFFF; font-size:14px; text-decoration:none; margin-left:8px;}
+  .wa-quick:hover{background:#1EBE5A;}
   input[type=text], input[type=tel], input[type=date], select{width:100%; padding:11px 13px; border:1px solid #D9CCB5; background:#FAF7F2; font-family:'Jost',sans-serif; font-size:14px;}
   label{display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#8A7A63; margin-bottom:6px;}
   .field{margin-bottom:16px;}
@@ -134,11 +138,15 @@
     <h2>Détails de la commande</h2>
     <div id="detail-body"></div>
     <div class="modal-actions">
+      <button class="btn btn-whatsapp" style="width:100%;" onclick="validerEtContacter()">✓ Valider &amp; écrire au client sur WhatsApp</button>
+    </div>
+    <div class="modal-actions">
       <select id="detail-statut" onchange="changerStatut()">
         <option value="en attente">En attente</option>
         <option value="confirmé">Confirmé</option>
         <option value="annulé">Annulé</option>
       </select>
+      <button class="btn btn-outline" onclick="ouvrirWhatsApp(chargerCommandes().find(function(x){ return x.id === commandeOuverteId; }))">Écrire sur WhatsApp</button>
       <button class="btn btn-danger" onclick="supprimerCommandeActuelle()">Supprimer</button>
     </div>
   </div>
@@ -216,10 +224,11 @@
         var tr = document.createElement('tr');
         tr.className = 'row';
         tr.onclick = function(){ ouvrirDetail(c.id); };
+        var waBtn = c.telephone ? '<a href="#" class="wa-quick" title="Écrire sur WhatsApp" data-wa-id="' + c.id + '" onclick="event.stopPropagation(); event.preventDefault(); ouvrirWhatsAppParId(' + c.id + ');">&#9742;</a>' : '';
         tr.innerHTML =
           '<td>' + escapeHtml(c.nom || '—') + '</td>' +
           '<td>' + escapeHtml(c.date || '—') + '</td>' +
-          '<td>' + escapeHtml(c.telephone || '—') + '</td>' +
+          '<td>' + escapeHtml(c.telephone || '—') + waBtn + '</td>' +
           '<td>' + escapeHtml(c.prestation || '—') + '</td>' +
           '<td>' + badgeHTML(c.statut || 'en attente') + '</td>';
         body.appendChild(tr);
@@ -296,6 +305,43 @@
 
   function fermerModal(id){
     document.getElementById(id).classList.remove('open');
+  }
+
+  function formatNumeroWhatsapp(tel){
+    var num = String(tel || '').replace(/[^\d+]/g, '');
+    if(num.indexOf('+') === 0){ num = num.slice(1); }
+    if(num.indexOf('0') === 0){ num = '243' + num.slice(1); } // numéro local RDC -> indicatif +243
+    return num;
+  }
+  function messageConfirmationWhatsapp(c){
+    var morceaux = ["Bonjour " + (c.nom || "") + ", c'est Art Concept Photographie !"];
+    morceaux.push("Nous confirmons votre réservation" + (c.date ? (" pour le " + c.date) : "") + (c.prestation ? (" (" + c.prestation + ")") : "") + ".");
+    morceaux.push("Merci pour votre acompte de réservation, et à très bientôt pour cette belle journée !");
+    return morceaux.join("\n\n");
+  }
+  function ouvrirWhatsApp(c){
+    if(!c){ return; }
+    var num = formatNumeroWhatsapp(c.telephone);
+    if(!num){
+      alert('Numéro de téléphone manquant ou invalide pour cette commande.');
+      return;
+    }
+    var msg = messageConfirmationWhatsapp(c);
+    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank');
+  }
+  function ouvrirWhatsAppParId(id){
+    var c = chargerCommandes().find(function(x){ return x.id === id; });
+    ouvrirWhatsApp(c);
+  }
+  function validerEtContacter(){
+    var liste = chargerCommandes();
+    var c = liste.find(function(x){ return x.id === commandeOuverteId; });
+    if(!c) return;
+    c.statut = 'confirmé';
+    sauvegarderCommandes(liste);
+    document.getElementById('detail-statut').value = 'confirmé';
+    rafraichir();
+    ouvrirWhatsApp(c);
   }
 
   function exporterJSON(){

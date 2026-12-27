@@ -449,7 +449,9 @@ Sur demande, à l'international</textarea></div>
       lignes.push("⚠️ N'oubliez pas de joindre ces photos à ce message WhatsApp avant de l'envoyer.");
     }
     var msg = lignes.join("\n");
-    window.open("https://wa.me/" + NUMERO_WEBMASTER + "?text=" + encodeURIComponent(msg), "_blank");
+    var lienWA = "https://wa.me/" + NUMERO_WEBMASTER + "?text=" + encodeURIComponent(msg);
+    var ouvert = window.open(lienWA, "_blank");
+    if(!ouvert){ window.location.href = lienWA; }
     document.getElementById('send-feedback').style.display = 'block';
   }
 

@@ -207,7 +207,7 @@
   /* mobile order cards (shown <700px instead of table) */
   #orders-cards{display:none;}
   .order-card{padding:18px; border-bottom:1px solid #F0EAE0; cursor:pointer; transition:background .15s ease; animation:fadeIn .3s ease both;}
-  .order-card:last-child{margin-bottom:0;}
+  .order-card:last-child{border-bottom:none;}
   .order-card:active{background:#FBF6EC;}
   .order-card.is-annule{opacity:0.55;}
   .oc-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;}
@@ -735,7 +735,9 @@
       return;
     }
     var msg = messageConfirmationWhatsapp(c);
-    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank');
+    var lienWA = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+    var ouvert = window.open(lienWA, '_blank');
+    if(!ouvert){ window.location.href = lienWA; }
   }
   function ouvrirWhatsAppParId(id){
     var c = chargerCommandes().find(function(x){ return x.id === id; });

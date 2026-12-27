@@ -538,7 +538,9 @@
                 "Téléphone: " + tel + "\n" +
                 "Prestation: " + (prestation || "à discuter") + "\n\n" +
                 "J'ai envoyé l'acompte de réservation de 50$ par Mobile Money et je joins la preuve de paiement.";
-      window.open("https://wa.me/243812157075?text=" + encodeURIComponent(msg), "_blank");
+      var lienWA = "https://wa.me/243812157075?text=" + encodeURIComponent(msg);
+      var ouvert = window.open(lienWA, "_blank");
+      if(!ouvert){ window.location.href = lienWA; }
       return false;
     }
   </script>
